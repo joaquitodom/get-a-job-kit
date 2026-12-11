@@ -9,7 +9,6 @@
       "Bash(uv run python -m tools.portales:*)",
       "Bash(uv run python -m tools.aviso:*)",
       "Bash(uv run python -m tools.elegir_cv:*)",
-      "Bash(uv run python -m tools.gpt_filtro:*)",
       "Bash(uv run python -m tools.planilla:*)",
       "Bash(uv --version)",
       "Bash(git status:*)",
