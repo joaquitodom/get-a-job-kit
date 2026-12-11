@@ -15,6 +15,24 @@ The user decided to use only their ready-made CVs: one per job family in `cv/var
 3. Do steps 6 to 8 below with that PDF, and write in `Próximo paso` which CV you used (family and language) so the user can see it. Mention the gaps for the interview as usual.
 Never change the variants for one posting. If none fits, say so and ask them.
 
+## Modo Match (`modo_match` in `busqueda.toml`)
+
+Many recruiters and automatic filters (ATS) rank CVs by the words of the posting. Modo Match makes the CV speak the posting's language. It is off unless `modo_match` is set, and it does not apply with `cv_fijos = true`. Two levels, chosen by the user:
+
+- **`modo_match = "match"`**: on top of the normal steps, the summary and the bullets use the posting's exact words for things the user has (if the posting says "control de gestión" and PROFILE says "seguimiento de costos", and it is the same work, write "control de gestión"). Rule: **never a skill, tool or number that is not in PROFILE**.
+- **`modo_match = "total"`**: everything in `match`, plus:
+  - The first line under the name describes what they did with the posting's words (for example "Control de gestión y análisis de costos · Retail"). It is never the posting's title, nor a job title the user did not hold.
+  - Each job gets a **functional title** with the posting's words, describing what they actually did there (for example "US Buyer" becomes "Analista de Procurement y Costos"). Functional titles the user approved for each job are recorded in PROFILE; use those, and ask before using a new one.
+  - The posting's keywords the user has appear literally inside the bullets of each job, not only in Skills, as long as they read naturally.
+  - Rule: **everything must survive a deep-dive interview question**. Never a job title they did not hold, never "Senior X Analyst" if they were not one. Respect the list "Modo Match: nunca usar" in `preferences.md` (titles and words they said they will never accept).
+
+In both levels:
+1. In step 3, list the posting's 15 to 25 keywords (skills, tools, functions, industry) and save them in the CV file in a comment the renderer ignores: `<!-- palabras-clave: control de gestión; Power BI; SAP; forecast -->`.
+2. After writing, run `uv run python -m tools.match postulaciones/<file>.md --base <master or variant used>`. It prints the coverage before and after and the keywords still missing.
+3. For each missing keyword, decide: either the user has it (it is in PROFILE: add it), or it is a **gap** (never add it). If you are not sure whether they have it, ask them; when they confirm, record it in PROFILE first.
+4. In the report (step 8) add one line: "Palabras del aviso: X% con tu CV base, Y% con este", and the gaps.
+5. With `"total"`, write "Modo Match total" in `Próximo paso` and firmly recommend preparing the interview with `preparar-entrevista` (Entrevista a fondo): the interviewer will ask about every word the CV now uses, and the user must be able to defend each one.
+
 ## Steps
 
 1. **Get the posting.** If it is a link, first try `uv run python -m tools.aviso leer <link>` (LinkedIn, Workday, Lever, Greenhouse and Ashby, no browser needed); if it says it cannot read that site, open it in the Claude Desktop built-in browser and read the page text. Save the full posting text at the bottom of the new CV file inside an HTML comment, so the reasoning can be reviewed later.

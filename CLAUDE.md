@@ -34,6 +34,7 @@ It keeps one verified record of their professional background and turns it into 
 | `tools/workday.py` | Workday career sites (`[companies] workday` in `busqueda.toml`) through their public JSON, part of the search. |
 | `tools/gpt_filtro.py` | Optional (`filtro_gpt = true`): screens the daily batch with GPT through Codex CLI (their ChatGPT plan) to save Claude usage; writes `filtro_gpt` into the batch. |
 | `tools/elegir_cv.py` | Fixed-CV mode (`cv_fijos = true`): copies one of the ready-made CVs in `cv/variantes/` with the neutral name for a posting. |
+| `tools/match.py` | Modo Match (`modo_match = "match"` or `"total"`): counts how many of the posting's keywords (saved in the CV's `palabras-clave` comment) the CV uses, before and after tailoring. |
 | `tools/planilla.py` | Google Sheets tracker: creates, reads and updates `Postulaciones.xlsx` in their Google Drive folder (`tracker-sheets`). |
 | `tools/aviso.py` | Reads one posting from its link without the browser (LinkedIn guest pages, Workday, Lever, Greenhouse, Ashby), and lists LinkedIn guest search results. |
 | `tools/notion_upload.py` | Uploads a PDF to Notion after the connector's `create_file_upload` (replaces curl, which fails on Windows). |

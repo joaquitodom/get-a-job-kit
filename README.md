@@ -10,12 +10,12 @@ Vos armás tu kit: al empezar te pregunta qué querés usar, prendés solo lo qu
 
 1. **Te ayuda a definir qué trabajo buscar.** Una entrevista corta sobre lo que hiciste, lo que te gusta y lo que te importa, y te propone 2 a 4 caminos concretos con títulos reales de avisos.
 2. **Arma tu perfil.** Una entrevista guiada que registra toda tu experiencia con evidencia, para que nada del CV se caiga en una entrevista.
-3. **Arma o mejora tu CV.** Lo revisa, te dice qué le falta y lo reescribe más fuerte, sin inventar nada. Y si querés, un CV a medida para cada aviso.
+3. **Arma o mejora tu CV.** Lo revisa, te dice qué le falta y lo reescribe más fuerte, sin inventar nada. Y si querés, un CV a medida para cada aviso con el **Modo Match**: usa las palabras del aviso, porque mucha gente y muchos sistemas automáticos filtran por ellas. Dos niveles: *Match* y *Match total*.
 4. **Busca avisos por vos, todos los días.** LinkedIn, Indeed y las páginas de empleo de las empresas que elijas. Vos definís frecuencia, distancia, modalidad, sueldo y filtros.
 5. **Ordena tus postulaciones** en un tablero de **Notion** o en una planilla de **Google Sheets**, a elección. Lo ves desde el celular.
 6. **Te manda un reporte por mail** con lo que encontró y lo que necesita de vos.
 7. **Lee tus mails de búsqueda** y actualiza cada postulación sola (entrevistas, rechazos, pedidos).
-8. **Te prepara para cada entrevista** con una guía y un simulacro.
+8. **Te prepara para cada entrevista** con una guía y un simulacro. Con la **Entrevista a fondo**, practicás cómo defender cada línea de tu CV, y si grabás la entrevista te la analiza desde tres miradas.
 
 ## Reglas que respeta siempre
 
@@ -43,6 +43,7 @@ Seguí la [puesta en marcha](docs/PUESTA-EN-MARCHA-WINDOWS.md): instalás dos pr
 - *"Armame el CV para este aviso"* (y pegás el link).
 - *"¿Qué hay nuevo en mis postulaciones?"*
 - *"Tengo una entrevista el jueves, preparame."*
+- *"Prendé el Modo Match total."*
 
 ## Mejoras
 

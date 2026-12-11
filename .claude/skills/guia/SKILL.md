@@ -19,7 +19,7 @@ A job-search assistant that runs in Claude Desktop (Code tab):
 
 ## 2. What is always on
 
-- Profile interview and general CV (`armar-perfil`), choosing the target job (`definir-objetivo`), CV review and rewrite (`mejorar-cv`), tailored CVs (`cv-para-puesto`), the tracker in Notion (`tracker-notion`) or Google Sheets (`tracker-sheets`), interview prep and mock interviews (`preparar-entrevista`), reading job emails (`revisar-mails`).
+- Profile interview and general CV (`armar-perfil`), choosing the target job (`definir-objetivo`), CV review and rewrite (`mejorar-cv`), tailored CVs (`cv-para-puesto`, plain unless Modo Match is on), the tracker in Notion (`tracker-notion`) or Google Sheets (`tracker-sheets`), interview prep and mock interviews (`preparar-entrevista`), reading job emails (`revisar-mails`).
 - The honesty rules of CLAUDE.md: nothing in a CV that they did not do or cannot defend in an interview.
 
 ## 3. Optional functions
@@ -36,6 +36,8 @@ Read `profile/busqueda.toml` and `profile/preferences.md`, then show this table 
 | Contacts and follow-ups (`contactos`) | A second Notion board for referrals and headhunters; each day the report says who to follow up with. | `notion_contactos_id` in preferences. | Off |
 | GPT screening | The daily run's posting screening is done by GPT through Codex with their ChatGPT plan, to spend less of the Claude plan. Claude spot-checks it. Needs Codex installed and logged in (`codex login`). Their rules, general CV and the postings go to OpenAI. | `filtro_gpt = true` | Off |
 | Fixed CVs | Instead of a new CV per posting, Claude picks one of a few ready-made CVs (one per job family, in Spanish and English) and uses it as is. Much cheaper; less tailored. | `cv_fijos = true` + the CVs in `cv/variantes/<familia>-es/-en` | Off |
+| Modo Match | Each tailored CV uses the posting's own words, because many recruiters and automatic filters (ATS) rank CVs by them. **Match**: the posting's words in the summary and bullets, only for what is in PROFILE. **Match total**: also a functional title per job and the keywords inside every job; everything must survive an interview. Shows keyword coverage before and after. | `modo_match = "match"` or `"total"`; titles they never accept under "Modo Match: nunca usar" in preferences. | Off |
+| Entrevista a fondo | Interview prep that goes deeper: defend every line of the CV sent, the posting's gaps, what each interviewer looks for, harder mock with follow-ups. Strongly recommended with Match total. If they record the interview and share the transcript, an analysis from three perspectives (psychologist, recruiter, interviewer). | `entrevista_a_fondo = true` | Off |
 | Neutral PDF name | The CV they send is always named `<pdf_nombre>.pdf`, so it does not reveal it was tailored. | `pdf_nombre` and `pdf_carpeta`. | Off |
 
 To change one: they say it in their words ("prendé la búsqueda remota", "no archives mis mails"). Ask only what that function needs (one question at a time), write it in the file named in the table, commit, and confirm in one line. To turn one off, set it to false or remove the key (for a scheduled task, pause it with the scheduled-tasks tools).
